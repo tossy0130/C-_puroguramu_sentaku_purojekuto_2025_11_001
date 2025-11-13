@@ -1,0 +1,125 @@
+﻿<Window x:Class="食品異物_25_11_DEMO後_追加_001.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:食品異物_25_11_DEMO後_追加_001"
+        mc:Ignorable="d"
+        Title="モジュールテスト" Height="500" Width="800">
+    
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> 
+            <RowDefinition Height="*"/> 
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <!-- 左：モジュールの積み上げ -->
+            <ColumnDefinition Width="2*"/>
+
+            <!-- 右：選択中モジュールの詳細表示 -->
+            <ColumnDefinition Width="3*"/> 
+        </Grid.ColumnDefinitions>
+        
+        <!-- 上部ボタン列 2列分 -->
+        <StackPanel Orientation="Horizontal" Margin="5"
+                    Grid.Row="0" Grid.ColumnSpan="2">
+                    
+            <Button Content="モジュール追加" Margin="0,0,5,0"
+                    Click="AddModule_Click" />
+
+            <Button Content="モジュールライブラリ編集"
+                    Margin="0,0,5,0"
+                    Click="EditLibrary_Click" />
+
+            <Button Content="モジュール削除"
+                    Click="DeleteSelectedModule_Click" />
+
+            <Button Content="上から順に実行"
+                    Click="Run_Click" />
+
+        </StackPanel>
+        
+        <!-- ====================================================== -->
+        <!-- 左：モジュール一覧（ドラッグ＆ドロップで順番入れ替え） -->
+        <!-- ====================================================== -->
+        <ListBox x:Name="PipelineListBox"
+                 Grid.Row="1" Grid.Column="0"
+                 Margin="5"
+                 ItemsSource="{Binding Pipeline}"
+                 AllowDrop="True"
+                 PreviewMouseLeftButtonDown="PipelineListBox_PreviewMouseLeftButtonDown"
+                 PreviewMouseMove="PipelineListBox_PreviewMouseMove"
+                 Drop="PipelineListBox_Drop">
+
+            <ListBox.ItemTemplate>
+
+            <DataTemplate>
+                <Border BorderBrush="Gray" BorderThickness="1"
+                        Margin="0,0,0,5" Padding="5">
+
+                    <DockPanel>
+                        <Button Content="変更" DockPanel.Dock="Right"
+                                Margin="5,0,0,0"
+                                Click="ChangeModule_Click" />
+
+                        <TextBlock Text="{Binding DisplayTitle}"
+                                   FontSize="16" />
+                    </DockPanel>
+
+                </Border>
+            </DataTemplate>
+
+            </ListBox.ItemTemplate>
+
+        </ListBox>
+
+        <!-- ====================================================== -->
+        <!-- ============ 右：選択中モジュールの内容プレビュー ===== -->
+        <!-- ====================================================== -->
+        <Border Grid.Row="1" Grid.Column="1"
+                Margin="5" Padding="5"
+                BorderBrush="Gray" BorderThickness="1">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,5">
+
+                    <TextBlock Text="選択中モジュール：" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding ElementName=PipelineListBox, 
+                                Path=SelectedItem.Definition.Title}"
+                               FontWeight="Bold" Margin="5,0,0,0"
+                               VerticalAlignment="Center" />
+
+                </StackPanel>
+
+                <!-- コード内容プレビュー -->
+                <TextBox Grid.Row="1"
+                         Text="{Binding ElementName=PipelineListBox,
+                            Path=SelectedItem.Definition.Code}"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         IsReadOnly="True" />
+
+                <!-- 画像プレビュー -->
+                <Border Grid.Row="2" Margin="0,5,0,0"
+                BorderBrush="LightGray" BorderThickness="1">
+                    <Viewbox Stretch="Uniform">
+                        <Image x:Name="PreviewImage"
+                       Stretch="Uniform" />
+                    </Viewbox>
+                </Border>
+
+            </Grid>
+            
+        </Border>
+
+    </Grid>
+    
+</Window>

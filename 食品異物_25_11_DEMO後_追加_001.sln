@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "食品異物_25_11_DEMO後_追加_001", "食品異物_25_11_DEMO後_追加_001\食品異物_25_11_DEMO後_追加_001.csproj", "{ECC8FE5B-3444-4F03-A198-2756A88D4EDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ECC8FE5B-3444-4F03-A198-2756A88D4EDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECC8FE5B-3444-4F03-A198-2756A88D4EDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECC8FE5B-3444-4F03-A198-2756A88D4EDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECC8FE5B-3444-4F03-A198-2756A88D4EDE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BD11AA3C-A129-4620-B965-FBF3D548D84A}
+	EndGlobalSection
+EndGlobal
